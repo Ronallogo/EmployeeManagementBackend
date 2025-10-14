@@ -1,8 +1,8 @@
 package com.EmployeeManagment.Source.report.reportValidation;
 
 
-import com.EmployeeManagment.Source.Task_Scheduled.Entity.TaskScheduled;
-import com.EmployeeManagment.Source.Task_Scheduled.Repository.TaskScheduledRepository;
+import com.EmployeeManagment.Source.Models.TaskScheduled;
+import com.EmployeeManagment.Source.Repositories.TaskScheduledRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;

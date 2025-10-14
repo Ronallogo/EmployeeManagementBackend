@@ -1,8 +1,7 @@
 package com.EmployeeManagment.Source.report.reportDemandeConge;
 
-import com.EmployeeManagment.Source.Content.Entity.Content;
-import com.EmployeeManagment.Source.TimeOff.Entity.TimeOffApply;
-import com.EmployeeManagment.Source.TimeOff.Repository.TimeOffApplyRepository;
+import com.EmployeeManagment.Source.Models.TimeOffApply;
+import com.EmployeeManagment.Source.Repositories.TimeOffApplyRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;

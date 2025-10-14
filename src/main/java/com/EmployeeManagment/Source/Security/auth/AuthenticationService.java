@@ -1,14 +1,13 @@
 package com.EmployeeManagment.Source.Security.auth;
 
 
-import com.EmployeeManagment.Source.Employee.Entity.Employee;
-import com.EmployeeManagment.Source.Employee.Exception.EmployeeNotFoundException;
-import com.EmployeeManagment.Source.Employee.Repository.EmployeeRepository;
+import com.EmployeeManagment.Source.Models.Employee;
+import com.EmployeeManagment.Source.Exceptions.EmployeeNotFoundException;
+import com.EmployeeManagment.Source.Repositories.EmployeeRepository;
 import com.EmployeeManagment.Source.Security.Config.JwtService;
 import com.EmployeeManagment.Source.Security.Token.Token;
 import com.EmployeeManagment.Source.Security.Token.TokenRepository;
 import com.EmployeeManagment.Source.Security.Token.TypeToken;
-import com.EmployeeManagment.Source.Security.entities.Roles;
 import com.EmployeeManagment.Source.Security.entities.User;
 import com.EmployeeManagment.Source.Security.entities.UserRepository;
 import com.EmployeeManagment.Source.Security.entities.UserResponse;
@@ -21,7 +20,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

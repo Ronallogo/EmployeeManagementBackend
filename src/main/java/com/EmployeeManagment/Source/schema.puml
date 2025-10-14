@@ -1,0 +1,213 @@
+@startuml
+
+class M_Employee {
+  + employee_id : int [PK]
+  + last_name : string
+  + first_name : string
+  + birth_date : date
+  + address : string
+  + phone : string
+  + email : string
+  + hire_date : date
+  + social_security_number : string
+}
+
+class M_JobPosition {
+  + position_code : string [PK]
+  + position_title : string
+  + description : string
+  + base_salary : decimal
+  + contract_type : string
+}
+
+class M_Department {
+  + department_code : string [PK]
+  + department_name : string
+  + department_manager : int [FK]
+}
+
+class M_Site {
+  + site_code : string [PK]
+  + site_name : string
+  + site_address : string
+  + site_phone : string
+}
+
+class M_Contract {
+  + contract_number : int [PK]
+  + start_date : date
+  + end_date : date
+  + contract_status : string
+  + work_schedule : string
+}
+
+class M_Absence {
+  + absence_id : int [PK]
+  + absence_type : string
+  + start_date : date
+  + end_date : date
+  + status : string
+}
+
+class M_Training {
+  + training_code : string [PK]
+  + training_title : string
+  + description : string
+  + duration : int
+  + training_type : string
+}
+
+class M_Skill {
+  + skill_code : string [PK]
+  + skill_name : string
+  + description : string
+  + category : string
+}
+
+class M_Interview {
+  + interview_id : int [PK]
+  + interview_date : date
+  + interview_type : string
+  + comments : string
+}
+
+class M_Candidate {
+  + candidate_id : int [PK]
+  + last_name : string
+  + first_name : string
+  + email : string
+  + phone : string
+  + cv : string
+}
+
+class M_JobOffer {
+  + offer_id : int [PK]
+  + position_title : string
+  + description : string
+  + publication_date : date
+  + offer_status : string
+}
+
+class M_Payslip {
+  + payslip_id : int [PK]
+  + month : string
+  + year : int
+  + gross_salary : decimal
+  + net_salary : decimal
+  + issue_date : date
+}
+
+class M_Project {
+  + project_code : string [PK]
+  + project_name : string
+  + start_date : date
+  + end_date : date
+  + budget : decimal
+}
+
+class M_Occupies {
+  + start_date_position : date
+  + end_date_position : date
+}
+
+class M_HasAttended {
+  + training_date : date
+  + training_status : string
+}
+
+class M_Possesses {
+  + level : string
+  + acquisition_date : date
+}
+
+class M_Requires {
+  + required_level : string
+}
+
+class M_AppliedFor {
+  + application_date : date
+  + application_status : string
+}
+
+class M_WorksOn {
+  + role : string
+  + involvement_rate : decimal
+  + start_assignment_date : date
+  + end_assignment_date : date
+}
+
+class M_HasSigned {
+  // Association class for contract signing
+}
+
+class M_HasDeclared {
+  // Association class for absence declaration
+}
+
+class M_HasHad {
+  // Association class for interviews
+}
+
+class M_Receives {
+  // Association class for payslip reception
+}
+
+class M_HasSubmitted {
+  // Association class for expense submission
+}
+
+class M_IsResponsible {
+  // Association class for project responsibility
+}
+
+class M_HasBeenHired {
+  // Association class for hiring process
+}
+
+' Relationships
+M_Employee ||--|| M_HasSigned : signs
+M_Contract ||--|| M_HasSigned : isSignedBy
+
+M_Employee ||--o{ M_HasDeclared : declares
+M_Absence ||--|| M_HasDeclared : isDeclaredBy
+
+M_Employee }o--o{ M_HasAttended : attends
+M_Training }o--o{ M_HasAttended : isAttendedBy
+
+M_Employee }o--o{ M_Possesses : possesses
+M_Skill }o--o{ M_Possesses : isPossessedBy
+
+M_JobPosition }o--o{ M_Requires : requires
+M_Skill }o--o{ M_Requires : isRequiredBy
+
+M_Employee ||--o{ M_HasHad : has
+M_Interview ||--|| M_HasHad : concerns
+
+M_Candidate }o--o{ M_AppliedFor : appliesFor
+M_JobOffer }o--o{ M_AppliedFor : receives
+
+M_Candidate }|--|| M_HasBeenHired : mayBe
+M_Employee }|--|| M_HasBeenHired : comesFrom
+
+M_Employee ||--o{ M_Receives : receives
+M_Payslip ||--|| M_Receives : isReceivedBy
+
+M_Employee ||--o{ M_HasSubmitted : submits
+M_ExpenseReport ||--|| M_HasSubmitted : isSubmittedBy
+
+M_Employee }o--o{ M_WorksOn : worksOn
+M_Project }o--o{ M_WorksOn : involves
+
+M_Employee ||--o{ M_IsResponsible : isResponsibleFor
+M_Project ||--|| M_IsResponsible : hasAsResponsible
+
+M_Employee ||--|| M_Occupies : occupies
+M_JobPosition ||--o{ M_Occupies : isOccupiedBy
+
+M_Employee ||--|| M_BelongsTo : belongsTo
+M_Department ||--o{ M_BelongsTo : contains
+
+M_Employee ||--|| M_IsAssignedTo : isAssignedTo
+M_Site ||--o{ M_IsAssignedTo : hosts
+
+@enduml

@@ -1,19 +1,15 @@
 package com.EmployeeManagment.Source.report.reportPayStub;
 
 
-import com.EmployeeManagment.Source.Pay_Stub.Entity.PayStub;
-import com.EmployeeManagment.Source.Pay_Stub.Exception.PayStubNotFoundException;
-import com.EmployeeManagment.Source.Pay_Stub.Repository.PayStubRepository;
-import com.itextpdf.layout.borders.Border;
+import com.EmployeeManagment.Source.Models.PayStub;
+import com.EmployeeManagment.Source.Exceptions.PayStubNotFoundException;
+import com.EmployeeManagment.Source.Repositories.PayStubRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.Image;
-import com.lowagie.text.Rectangle;
 import com.lowagie.text.alignment.HorizontalAlignment;
 import com.lowagie.text.alignment.VerticalAlignment;
 import com.lowagie.text.pdf.*;
-import com.lowagie.text.pdf.draw.DottedLineSeparator;
-import com.lowagie.text.pdf.draw.LineSeparator;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

@@ -1,9 +1,8 @@
 package com.EmployeeManagment.Source.report.reportAbsence;
 
 
-import com.EmployeeManagment.Source.Absences.Entity.Absence;
-import com.EmployeeManagment.Source.Absences.Repository.AbsenceRepository;
-import com.EmployeeManagment.Source.TimeOff.Entity.TimeOff;
+import com.EmployeeManagment.Source.Models.Absence;
+import com.EmployeeManagment.Source.Repositories.AbsenceRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;

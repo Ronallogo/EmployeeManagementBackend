@@ -2,7 +2,7 @@ package com.EmployeeManagment.Source.report.reportPosition;
 
 
 import com.EmployeeManagment.Source.Position.Entity.Position;
-import com.EmployeeManagment.Source.Position.Repository.PositionRepository;
+import com.EmployeeManagment.Source.Repositories.PositionRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;

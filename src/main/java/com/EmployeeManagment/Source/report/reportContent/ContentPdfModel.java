@@ -1,10 +1,7 @@
 package com.EmployeeManagment.Source.report.reportContent;
 
 
-import com.EmployeeManagment.Source.Content.Entity.Content;
 import com.EmployeeManagment.Source.Content.Repository.ContentRepository;
-import com.EmployeeManagment.Source.Position.Entity.Position;
-import com.EmployeeManagment.Source.Position.Repository.PositionRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;

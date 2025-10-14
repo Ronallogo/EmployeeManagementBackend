@@ -2,9 +2,8 @@ package com.EmployeeManagment.Source.report.reportTask;
 
 
 import com.EmployeeManagment.Source.Position.Entity.Position;
-import com.EmployeeManagment.Source.Position.Repository.PositionRepository;
-import com.EmployeeManagment.Source.Task.Entity.Task;
-import com.EmployeeManagment.Source.Task.Repository.TaskRepository;
+import com.EmployeeManagment.Source.Models.Task;
+import com.EmployeeManagment.Source.Repositories.TaskRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;

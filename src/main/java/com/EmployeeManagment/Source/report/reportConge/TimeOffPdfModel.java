@@ -1,10 +1,8 @@
 package com.EmployeeManagment.Source.report.reportConge;
 
 
-import com.EmployeeManagment.Source.Employee.Entity.Employee;
-import com.EmployeeManagment.Source.TimeOff.Entity.TimeOff;
-import com.EmployeeManagment.Source.TimeOff.Repository.TimeOffApplyRepository;
-import com.EmployeeManagment.Source.TimeOff.Repository.TimeOffRepository;
+import com.EmployeeManagment.Source.Models.TimeOff;
+import com.EmployeeManagment.Source.Repositories.TimeOffRepository;
 import com.lowagie.text.*;
 import com.lowagie.text.Font;
 import com.lowagie.text.pdf.PdfPCell;
