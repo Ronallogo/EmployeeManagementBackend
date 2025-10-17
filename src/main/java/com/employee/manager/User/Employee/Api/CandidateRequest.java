@@ -1,15 +1,10 @@
-package com.employee.manager.Employee.Api;
+package com.employee.manager.User.Employee.Api;
 
-import com.employee.manager.Employee.Domain.EmployeeRepository;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.NonNull;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
-public record EmployeeRequest(
-        String tracking_id ,
-
+public record CandidateRequest(
         String name ,
 
         String surname ,
@@ -20,10 +15,10 @@ public record EmployeeRequest(
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "UTC")
         LocalDate birthday ,
 
-        String email ,
-        String jobPosition
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "UTC")
+        LocalDate  date_apply ,
 
-){
+        String email
 
-
+) {
 }

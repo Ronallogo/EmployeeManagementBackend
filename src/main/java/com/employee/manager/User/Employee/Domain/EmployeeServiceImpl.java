@@ -1,7 +1,7 @@
-package com.employee.manager.Employee.Domain;
+package com.employee.manager.User.Employee.Domain;
 
-import com.employee.manager.Employee.Api.EmployeeRequest;
-import com.employee.manager.Employee.Api.EmployeeResponse;
+import com.employee.manager.User.Employee.Api.EmployeeRequest;
+import com.employee.manager.User.Employee.Api.EmployeeResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -34,9 +34,10 @@ public class EmployeeServiceImpl implements  EmployeeService{
         log.info("request :  {}  " , request );
 
         Employee e = this.mapper.toEntity(request) ;
-        e.setTrackingId(UUID.randomUUID());
+        e.setTracking_id(UUID.randomUUID());
         log.info("{}" , e);
         e.setPhoto(file);
+        e.setHired(true);
         var result = this.repo.save(e) ;
         return  this.mapper.toResponse(result);
     }
@@ -51,7 +52,7 @@ public class EmployeeServiceImpl implements  EmployeeService{
         Employee e = this.mapper.toEntity(request) ;
 
         e.setId(result.getId());
-        e.setTrackingId(tracking_id);
+        e.setTracking_id(tracking_id);
         e.setPhoto(result.getPhoto());
 
         result = this.repo.save(e) ;
@@ -82,5 +83,16 @@ public class EmployeeServiceImpl implements  EmployeeService{
 
         this.repo.deleteById(result.getId());
 
+    }
+
+    @Override
+    public EmployeeResponse changePhoto(UUID tracking_id, byte[] file) {
+
+        var result = this.repo.findByTrackingId(tracking_id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND  , "Employee not found")) ;
+
+        result.setPhoto(file);
+        result = this.repo.save(result) ;
+        return this.mapper.toResponse(result) ;
     }
 }

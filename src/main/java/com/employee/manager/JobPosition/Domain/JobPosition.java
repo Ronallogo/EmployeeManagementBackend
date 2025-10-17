@@ -1,8 +1,9 @@
 package com.employee.manager.JobPosition.Domain;
 
-import com.employee.manager.Shared.CONTRACT_TYPE;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
@@ -10,6 +11,8 @@ import java.util.UUID;
 @Entity
 @Data
 @Table(name="job_position")
+@NoArgsConstructor
+@AllArgsConstructor
 public class JobPosition {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,9 +25,13 @@ public class JobPosition {
     private String title ;
     @Column(name="description")
     private String description ;
+    @Column(name="init_salary" , nullable = false)
+    private Float init_salary ;
 
-    @Column(name = "contract_type")
-    @Enumerated(EnumType.STRING)
-    private CONTRACT_TYPE  contract_type ;
 
+    public JobPosition(String title, String description, Float aFloat) {
+        this.title = title ;
+        this.description = description ;
+        this.setInit_salary(aFloat);
+    }
 }

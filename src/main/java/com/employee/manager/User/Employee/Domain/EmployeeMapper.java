@@ -1,8 +1,9 @@
-package com.employee.manager.Employee.Domain;
+package com.employee.manager.User.Employee.Domain;
 
 
-import com.employee.manager.Employee.Api.EmployeeRequest;
-import com.employee.manager.Employee.Api.EmployeeResponse;
+import com.employee.manager.User.Employee.Api.EmployeeRequest;
+import com.employee.manager.User.Employee.Api.EmployeeResponse;
+import com.employee.manager.User.Security.Domain.User;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -25,9 +26,9 @@ public class EmployeeMapper {
     }
 
 
-    EmployeeResponse toResponse(Employee entity){
+    EmployeeResponse toResponse( User entity){
         return new EmployeeResponse(
-                entity.getTrackingId() ,
+                entity.getTracking_id() ,
                 entity.getName() ,
                 entity.getSurname() ,
                 entity.getEmail() ,

@@ -1,5 +1,6 @@
 package com.employee.manager.Shared;
 
+import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,6 +11,27 @@ import io.swagger.v3.oas.models.info.License;
 
 @Configuration
 public class OpenApiConfiguration {
+
+    @Bean
+    public GroupedOpenApi Employee(){
+        return GroupedOpenApi.builder()
+                .displayName("Employee")
+                .group("albums")
+                .packagesToScan("com.employee.manager.Employee.Api")
+                .pathsToMatch("/api/v/employee/**")
+                .build();
+    }
+    @Bean
+    public GroupedOpenApi JobPosition(){
+        return GroupedOpenApi.builder()
+                .displayName("JobPosition")
+                .group("job")
+                .packagesToScan("com.employee.manager.JobPosition.Api")
+                .pathsToMatch("/api/v/job/**")
+                .build();
+    }
+
+
 
 
     @Bean
