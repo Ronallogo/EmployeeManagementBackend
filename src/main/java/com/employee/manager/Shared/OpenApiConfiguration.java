@@ -17,10 +17,20 @@ public class OpenApiConfiguration {
         return GroupedOpenApi.builder()
                 .displayName("Employee")
                 .group("albums")
-                .packagesToScan("com.employee.manager.Employee.Api")
+                .packagesToScan("com.employee.manager.User.Employee.Api")
                 .pathsToMatch("/api/v/employee/**")
                 .build();
     }
+
+    @Bean  GroupedOpenApi Skill(){
+        return  GroupedOpenApi.builder()
+                .displayName("Skill")
+                .group("skill")
+                .packagesToScan("com.employee.manager.Skill.Api")
+                .pathsToMatch("/api/v/skill/**")
+                .build();
+    }
+
     @Bean
     public GroupedOpenApi JobPosition(){
         return GroupedOpenApi.builder()

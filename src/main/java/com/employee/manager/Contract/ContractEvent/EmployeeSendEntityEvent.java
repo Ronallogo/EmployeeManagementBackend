@@ -1,4 +1,4 @@
-package com.employee.manager.Contract.Event;
+package com.employee.manager.Contract.ContractEvent;
 
 import java.util.UUID;
 

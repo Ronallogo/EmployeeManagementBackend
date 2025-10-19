@@ -11,6 +11,8 @@ public record CandidateRequest(
 
         String address ,
 
+        String password ,
+
         String phone ,
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "UTC")
         LocalDate birthday ,

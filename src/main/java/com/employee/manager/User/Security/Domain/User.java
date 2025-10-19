@@ -16,6 +16,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name="users" ,
+        indexes = {
+            @Index(name = "idx_users_tracking_id" , columnList = "tracking_id")
+        } ,
         uniqueConstraints = {
                 @UniqueConstraint(columnNames = {"email" , "phone"})
         })
@@ -56,17 +59,16 @@ public class User extends BaseEntity {
     @Column(name = "address" , nullable = false)
     private String address  ;
 
-    private boolean actif = false;
+    private boolean actif =  true;
 
     private boolean hired  = false ;
 
 
     @Enumerated(EnumType.STRING)
     private ROLE role ;
-    @Lob
-    @Basic(fetch = FetchType.LAZY)
+
     @Column(name = "photo")
-    private byte[] photo;
+    private String photo;
 
 
 

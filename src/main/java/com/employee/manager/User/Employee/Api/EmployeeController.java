@@ -13,6 +13,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping(path="/api/v/employee")
 public class EmployeeController {
+
     private final EmployeeService service ;
 
     public EmployeeController(EmployeeService service) {
@@ -21,12 +22,12 @@ public class EmployeeController {
 
     @PostMapping(
             path="/create")
-    public ResponseEntity<?> create(
+    public ResponseEntity<?>    create(
             @RequestPart EmployeeRequest request,
             @RequestParam("file") MultipartFile file
     ) throws IOException {
 
-        var response = this.service.create(request ,   file.getBytes());
+        var response = this.service.create(request ,   file);
         return ResponseEntity.ok(response);
     }
 

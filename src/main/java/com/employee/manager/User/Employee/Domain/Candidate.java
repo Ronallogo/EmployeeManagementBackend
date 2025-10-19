@@ -18,6 +18,6 @@ import java.time.LocalDate;
 @Data
 public class Candidate  extends User {
 
-    @Column(name = "date_apply" , nullable = false)
+    @Column(name = "date_apply")
     private LocalDate date_apply ;
 }

@@ -20,6 +20,9 @@ public class Employee extends User {
     private boolean fire  = false;
 
 
+    public Employee(){}
+
+
 
 
     public Employee(String name, String surname, String email  ,  String address ) {

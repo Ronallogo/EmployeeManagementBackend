@@ -11,7 +11,7 @@ public record EmployeeResponse(
         String email ,
         LocalDate birthday ,
         String address ,
-        byte[] photo ,
+        String photo ,
         String phone ,
         String job_position  ,
         UUID tracking_id_job_position

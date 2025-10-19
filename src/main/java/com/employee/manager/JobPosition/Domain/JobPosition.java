@@ -10,7 +10,13 @@ import java.util.UUID;
 
 @Entity
 @Data
-@Table(name="job_position")
+@Table(
+        name="job_position" ,
+        indexes = {
+                @Index(name="idx_job_position_tracking_id" , columnList = "tracking_id")
+        }
+
+)
 @NoArgsConstructor
 @AllArgsConstructor
 public class JobPosition {
