@@ -1,4 +1,4 @@
-package com.employee.manager.JobPosition;
+package com.employee.manager.JobPosition.Domain;
 
 
 import java.util.UUID;
@@ -13,7 +13,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="job_offer")
+@Table(
+        name="job_offer" ,
+        indexes = {
+                @Index(name="idx_job_offer_tracking" , columnList = "tracking_id") ,
+                @Index(name="idx_job_offer_job_id" , columnList = "job_id"),
+                @Index(name="idx_job_offer_title" , columnList = "title"),
+
+
+        }
+
+
+)
 public class JobOffer  extends BaseEntity {
 
     @Id
@@ -28,5 +39,11 @@ public class JobOffer  extends BaseEntity {
 
     private String description ;
     @Column(name = "title" , nullable = false)
-    private String title ; 
+    private String title ;
+
+    public JobOffer( Long jobId, String description, String title) {
+            this.job_id = jobId ;
+            this.description = description ;
+            this.title = title ;
+    }
 }

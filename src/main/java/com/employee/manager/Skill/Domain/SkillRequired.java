@@ -4,10 +4,7 @@ import java.util.UUID;
 
 import com.employee.manager.Shared.BaseEntity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -20,13 +17,21 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 @Entity
-@Table
+@Table(name = "skill_required" ,
+        indexes = {
+
+            @Index(name="idx_skill_required_job_tracking_id" , columnList = "job_id") ,
+            @Index(name="idx_skill_required_skill_tracking_id" , columnList = "skill_id") ,
+            @Index(name="idx_skill_required_job_skill_tracking_id" , columnList = "job_id,skill_id")
+        }
+
+)
 public class SkillRequired  extends  BaseEntity{
 
     @EmbeddedId
     private SkillRequiredId id ; 
     @Column(name="skill_id" , nullable=false , updatable=false)
-    private UUID skill_id ; 
+    private UUID skill_id ;
     @Column(name="job_id" , nullable= false , updatable= false)
     private UUID job_id ;
     @Column(name="description")

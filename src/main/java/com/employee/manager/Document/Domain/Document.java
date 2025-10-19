@@ -14,7 +14,13 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "document")
+@Table(name = "document" ,
+    indexes = {
+            @Index(name="idx_document_tracking_id" , columnList = "tracking_id") ,
+            @Index(name="idx_document_owner_tracking_id" , columnList = "owner_tracking_id") ,
+            @Index(name="idx_document_title" , columnList = "title")
+    }
+)
 public class Document extends BaseEntity {
 
 

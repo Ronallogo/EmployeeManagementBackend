@@ -1,8 +1,11 @@
 package com.employee.manager.JobPosition.Domain;
 
 
+import com.employee.manager.JobPosition.Api.JobOfferRequest;
+import com.employee.manager.JobPosition.Api.JobOfferResponse;
 import com.employee.manager.JobPosition.Api.JobPositionRequest;
 import com.employee.manager.JobPosition.Api.JobPositionResponse;
+import com.employee.manager.JobPosition.Domain.QueryResult.JobOfferData;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,10 +20,15 @@ public class JobPositionServiceImpl  implements  JobPositionService{
 
     private final JobPositionRepository repo ;
     private final JobPositionMapper mapper ;
+    private final JobOfferMapper offerMapper ;
 
-    public JobPositionServiceImpl(JobPositionRepository repo, JobPositionMapper mapper) {
+    private final JobOfferRepository offerRepository ;
+
+    public JobPositionServiceImpl(JobPositionRepository repo, JobPositionMapper mapper, JobOfferMapper offerMapper, JobOfferRepository offerRepository) {
         this.repo = repo;
         this.mapper = mapper;
+        this.offerMapper = offerMapper;
+        this.offerRepository = offerRepository;
     }
 
 
@@ -76,5 +84,30 @@ public class JobPositionServiceImpl  implements  JobPositionService{
     public List<JobPositionResponse> all() {
         List<JobPosition> result = this.repo.findAll() ;
         return this.mapper.toResponses(result);
+    }
+
+    @Override
+    public JobOfferResponse putAsOffer(JobOfferRequest request) {
+
+        var  job = this.repo.findByTrackingId(request.job_tracking_id())
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND , "job_position not found")) ;
+
+        JobOffer offer = this.offerMapper.toEntityOnCreation(request , job);
+
+        offer.setTracking_id(UUID.randomUUID());
+
+        var result = this.offerRepository.save(offer);
+
+        return  this.offerMapper.toResponseOnCreation(result , job);
+    }
+
+    @Override
+    public List<JobOfferData> getAllJobOffer() {
+        return this.offerRepository.findAllWithJobInfo();
+    }
+
+    @Override
+    public List<JobOfferResponse> getAllOfferForOneJob(UUID tracking_id) {
+        return List.of();
     }
 }

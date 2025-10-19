@@ -62,4 +62,18 @@ public class JobPositionController {
         var response = this.service.searchByTitle(title) ;
         return  new ResponseEntity<>(response, HttpStatus.OK) ;
     }
+
+    @PostMapping(path="/putAsOffer")
+    public ResponseEntity<?> putAsOffer(
+            @RequestBody JobOfferRequest request
+    ){
+        var response = this.service.putAsOffer(request);
+        return  new ResponseEntity<>(response , HttpStatus.OK) ;
+    }
+
+    @GetMapping(path = "/allOffer")
+    public ResponseEntity<?> getAllOffer(){
+        var response = this.service.getAllJobOffer() ;
+        return new ResponseEntity<>(response , HttpStatus.OK) ;
+    }
 }
