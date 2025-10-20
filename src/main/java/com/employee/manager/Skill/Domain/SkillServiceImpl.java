@@ -106,7 +106,11 @@ public class SkillServiceImpl implements  SkillService {
                 .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND , "skill not found"));
 
 
-        var result  = this.requiredRepository.save(this.requiredMapper.toEntityOnCreation(request , provider , skill)) ;
+
+        var requiredSkill = this.requiredMapper.toEntityOnCreation(request , provider , skill) ;
+
+        requiredSkill.setTracking_id(UUID.randomUUID());
+        var result  = this.requiredRepository.save(requiredSkill) ;
 
 
         return  this.requiredMapper.toResponseOnCreation(
@@ -115,5 +119,18 @@ public class SkillServiceImpl implements  SkillService {
                 provider.job_name()
         );
     }
+
+    @Override
+    public  String  changeRequirementStatus(UUID tracking_id){
+        var result = this.requiredRepository.findByTrackingId(tracking_id)
+                .orElse(null) ;
+        if(result == null) return "required_relation not found" ;
+        result.setRequired(!result.isRequired());
+
+        return "required_relation" ;
+    }
+
+
+
 
 }

@@ -17,7 +17,7 @@ public class OpenApiConfiguration {
         return GroupedOpenApi.builder()
                 .displayName("Employee")
                 .group("albums")
-                .packagesToScan("com.employee.manager.User.Employee.Api")
+                .packagesToScan("com.employee.manager.User.Api")
                 .pathsToMatch("/api/v/employee/**")
                 .build();
     }
@@ -34,10 +34,30 @@ public class OpenApiConfiguration {
     @Bean
     public GroupedOpenApi JobPosition(){
         return GroupedOpenApi.builder()
-                .displayName("JobPosition")
+                .displayName("Job")
                 .group("job")
                 .packagesToScan("com.employee.manager.JobPosition.Api")
                 .pathsToMatch("/api/v/job/**")
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi Candidate(){
+        return GroupedOpenApi.builder()
+                .displayName("Candidate")
+                .group("candidate")
+                .packagesToScan("com.employee.manager.User.Api")
+                .pathsToMatch("/api/v/candidate/**")
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi  Department(){
+        return GroupedOpenApi.builder()
+                .displayName("Department")
+                .group("department")
+                .packagesToScan("com.employee.manager.Department.Api")
+                .pathsToMatch("/api/v/department/**")
                 .build();
     }
 

@@ -1,5 +1,7 @@
 package com.employee.manager.JobPosition.Domain;
 
+import com.employee.manager.JobPosition.JobEvent.JobSendEntityEvent;
+import com.employee.manager.JobPosition.JobEvent.JobSendEntityProvider;
 import com.employee.manager.JobPosition.JobEvent.RequiredJobForSkillRequired;
 import com.employee.manager.Skill.SkillEvent.ProvidedJobForSkillRequired;
 import org.springframework.context.ApplicationEventPublisher;
@@ -34,5 +36,20 @@ public class JobListenerServiceImpl implements  JobListenerService{
                 )
         ) ;
 
+    }
+
+    @Override
+    @EventListener
+    public void JobEntityProvided(JobSendEntityEvent event) {
+        var result =  this.repo.findByTrackingId(event.tracking_id())
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND , "job not found"));
+
+        event.provider().complete(
+            new JobSendEntityProvider(
+                    result.getId() ,
+                    result.getTitle(),
+                    result.getDescription()
+            )
+        ) ;
     }
 }

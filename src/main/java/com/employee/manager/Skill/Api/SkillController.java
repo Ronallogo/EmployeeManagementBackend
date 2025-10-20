@@ -5,10 +5,9 @@ import com.employee.manager.Skill.Domain.SkillRequired;
 import com.employee.manager.Skill.Domain.SkillService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 
 @RestController
@@ -32,4 +31,41 @@ public class SkillController {
         var response = this.service.putSkillRequired(request) ;
         return  new ResponseEntity<>(response , HttpStatus.OK) ;
     }
+
+
+    @PatchMapping(path = "/changeRequirementStatus")
+    public ResponseEntity<?> changeStatus(
+            @RequestParam UUID tracking_id
+    ){
+
+        var response = this.service.changeRequirementStatus(tracking_id);
+        return  new ResponseEntity<>(response , HttpStatus.OK) ;
+    }
+
+
+    @PutMapping(path="/update")
+    public ResponseEntity<?> update(
+            @RequestParam UUID tracking_id ,
+            @RequestBody SkillRequest request
+    ){
+        var response = this.service.updateSkill(tracking_id , request);
+        return  new ResponseEntity<>(response , HttpStatus.OK) ;
+    }
+
+
+    @DeleteMapping(path = "/delete")
+    public ResponseEntity<?> delete(
+            @RequestParam UUID  tracking_id
+    ){
+        this.service.delete(tracking_id);
+        return new ResponseEntity<>(HttpStatus.OK) ;
+    }
+
+
+    @GetMapping(path="/all")
+    public ResponseEntity<?> all(){
+        var response = this.service.getAll() ;
+        return  new ResponseEntity<>(response , HttpStatus.OK) ;
+    }
+
 }

@@ -19,7 +19,7 @@ public  interface SkillService {
 
     SkillRequiredResponse putSkillRequired(SkillRequiredRequest request) throws InterruptedException, ExecutionException;
 
-
+    String changeRequirementStatus(UUID tracking) ;
 
 
 

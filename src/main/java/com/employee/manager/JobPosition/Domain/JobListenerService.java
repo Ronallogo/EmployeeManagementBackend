@@ -1,6 +1,8 @@
 package com.employee.manager.JobPosition.Domain;
 
 
+import com.employee.manager.JobPosition.JobEvent.JobSendEntityEvent;
+import com.employee.manager.JobPosition.JobEvent.JobSendEntityProvider;
 import com.employee.manager.JobPosition.JobEvent.RequiredJobForSkillRequired;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -15,4 +17,6 @@ public interface JobListenerService {
 
 
     void JobRequiredForSkillRequired(RequiredJobForSkillRequired required) ;
+
+    void JobEntityProvided(JobSendEntityEvent event) ;
 }

@@ -7,7 +7,8 @@ public  record SkillRequiredResponse(
         String job_name ,
         String description ,
         String skill_name ,
-        UUID skill_tracking_id
+        UUID skill_tracking_id ,
+        UUID tracking_id
 
 ) {
 }

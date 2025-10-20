@@ -22,6 +22,6 @@ public  interface JobPositionService {
     JobOfferResponse putAsOffer(JobOfferRequest request);
 
     List<JobOfferData> getAllJobOffer();
-    List<JobOfferResponse> getAllOfferForOneJob(UUID tracking_id);
+    List<JobOfferData> getAllOfferForOneJob(UUID tracking_id);
 
 }

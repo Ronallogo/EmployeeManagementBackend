@@ -33,7 +33,8 @@ public class SkillRequiredMapper {
                     job_name,
                     entity.getDescription() ,
                     skill_name ,
-                    entity.getSkill_id()
+                    entity.getSkill_id() ,
+                    entity.getTracking_id()
             );
     }
 

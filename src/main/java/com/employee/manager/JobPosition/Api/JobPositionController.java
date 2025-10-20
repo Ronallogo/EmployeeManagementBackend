@@ -29,17 +29,17 @@ public class JobPositionController {
     }
 
 
-    @PutMapping(path="/update/{tracking_id}")
+    @PutMapping(path="/update")
     public ResponseEntity<?> update(
-        @PathVariable UUID tracking_id ,
+        @RequestParam UUID tracking_id ,
         @RequestBody JobPositionRequest request
     ){
         var response = this.service.update(tracking_id , request) ;
         return  new ResponseEntity<>(response , HttpStatus.OK) ;
     }
 
-    @GetMapping(path="/get/{tracking_id}")
-    public ResponseEntity<?> all(@PathVariable UUID tracking_id){
+    @GetMapping(path="/get")
+    public ResponseEntity<?> all(@RequestParam UUID tracking_id){
         var response = this.service.get(tracking_id)  ;
         return  new ResponseEntity<>(response , HttpStatus.OK) ;
     }
@@ -50,15 +50,15 @@ public class JobPositionController {
         return new ResponseEntity<>(response , HttpStatus.OK) ;
     }
 
-    @DeleteMapping(path="/delete/{tracking_id}")
-    public ResponseEntity<?> delete(@PathVariable UUID tracking_id){
+    @DeleteMapping(path="/delete")
+    public ResponseEntity<?> delete(@RequestParam UUID tracking_id){
         this.service.delete(tracking_id);
         return new ResponseEntity<>(HttpStatus.OK) ;
     }
 
 
-    @GetMapping(path="/searchByTitle/{title}")
-    public ResponseEntity<?> searchByTitle(@PathVariable String title){
+    @GetMapping(path="/searchByTitle")
+    public ResponseEntity<?> searchByTitle(@RequestParam String title){
         var response = this.service.searchByTitle(title) ;
         return  new ResponseEntity<>(response, HttpStatus.OK) ;
     }
@@ -75,5 +75,15 @@ public class JobPositionController {
     public ResponseEntity<?> getAllOffer(){
         var response = this.service.getAllJobOffer() ;
         return new ResponseEntity<>(response , HttpStatus.OK) ;
+    }
+
+
+    @GetMapping(path = "/allForOneJob")
+    public ResponseEntity<?> getAllOfferForOne(
+            @RequestParam UUID tracking
+    ){
+        var response = this.service.getAllOfferForOneJob(tracking);
+        return new ResponseEntity<>(response , HttpStatus.OK) ;
+
     }
 }

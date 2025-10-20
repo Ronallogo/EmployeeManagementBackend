@@ -107,7 +107,9 @@ public class JobPositionServiceImpl  implements  JobPositionService{
     }
 
     @Override
-    public List<JobOfferResponse> getAllOfferForOneJob(UUID tracking_id) {
-        return List.of();
+    public List<JobOfferData> getAllOfferForOneJob(UUID tracking_id) {
+        return this.offerRepository.findAllWithJobInfoForOne(tracking_id);
     }
+
+
 }
